@@ -1,0 +1,407 @@
+﻿@model IEnumerable<TRATOBIS.Models.Products>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+   
+
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('overlay').classList.toggle('hidden');
+        }
+    </script>
+
+    <div class="flex">
+
+        <!-- Sidebar -->
+
+
+        <aside id="sidebar"
+               class="fixed top-0 left-0 w-64 h-screen bg-[#0F111A] text-gray-300 p-6 space-y-6 transform
+           -translate-x-full md:translate-x-0 transition-transform duration-300 z-50">
+
+            <div class="flex items-center justify-between mb-6 md:hidden">
+                <img src="~/FrontEnd/Images/storelogo.png" class="w-18 h-22 object-contain" alt="Logo">
+                <button onclick="toggleSidebar()" class="text-white text-3xl">✕</button>
+            </div>
+
+            <div class="hidden md:flex items-center gap-3 mb-6">
+                <img src="~/FrontEnd/Images/storelogo.png" class="w-18 h-22 object-contain" alt="Logo">
+            </div>
+
+
+            <!-- NAV ITEMS -->
+            <div>
+
+                <ul class="space-y-4">
+                    <!-- DASHBOARD DROPDOWN -->
+                    <li class="text-gray-300">
+                        <a href="@Url.Action("UserDashboard", "Dashboard")"
+                           class="w-full flex justify-between items-center hover:text-white">
+                            <div class="flex gap-3">
+                                <span>📄</span> Dashboard
+                            </div>
+                            <span>›</span>
+                        </a>
+
+                        <!-- SUB MENU -->
+                        <ul id="dashMenu" class="ml-8 mt-2 space-y-2 hidden">
+                            <li onclick="loadContent('pendingOrders')" class="hover:text-white cursor-pointer">• Pending Orders</li>
+                            <li onclick="loadContent('tracking')" class="hover:text-white cursor-pointer">• Delivery Tracking</li>
+                            <li onclick="loadContent('lastBought')" class="hover:text-white cursor-pointer">• Last Bought Item</li>
+                            <li onclick="loadContent('revenue')" class="hover:text-white cursor-pointer">• Revenue per Category</li>
+                            <li onclick="loadContent('invoices')" class="hover:text-white cursor-pointer">• Pending Invoices</li>
+                        </ul>
+
+                    </li>
+
+
+                    <li class="hover:text-white flex justify-between">
+                        <div class="flex gap-3">
+                            <span>🏠</span> <a href="@Url.Action("Index", "Home")"> Home </a>
+                        </div>
+                        ›
+                    </li>
+
+
+                    <li class="hover:text-white flex justify-between">
+                        <a href="@Url.Action("ProductSearch", "Dashboard")" class="w-full text-left flex items-center justify-between">
+                            <div class="flex gap-3 items-center">
+                                <span>🔎</span>
+                                <span>Product Search</span>
+                            </div>
+                            <span>›</span>
+                        </a>
+                    </li>
+
+
+                    <li class="hover:text-white flex justify-between relative">
+                        <a href="@Url.Action("SpecialOffers", "Dashboard")"
+                           class="w-full text-left flex items-center justify-between">
+
+                            <div class="flex gap-3 items-center">
+                                <span>💸</span>
+                                <span>Special Offers</span>
+                            </div>
+
+                            <span class="bg-red-600 text-white text-xs rounded px-2">New</span>
+                        </a>
+                    </li>
+
+                    <li class="hover:text-white flex justify-between relative">
+                        <a href="@Url.Action("ShoppingCart", "Dashboard")"
+                           class="w-full text-left flex items-center justify-between">
+
+                            <div class="flex gap-3 items-center">
+                                <span>🛒</span>
+                                <span>Shopping Cart</span>
+                            </div>
+
+                            <span>›</span>
+                        </a>
+                    </li>
+
+                    <li class="hover:text-white flex justify-between relative">
+                        <a href="@Url.Action("WishList", "Dashboard")"
+                           class="w-full text-left flex items-center justify-between">
+
+                            <div class="flex gap-3 items-center">
+                                <span>💖</span>
+                                <span>Wishlist</span>
+                            </div>
+
+                            <span>›</span>
+                        </a>
+                    </li>
+
+                    <li class="hover:text-white flex justify-between relative">
+                        <a href="@Url.Action("CustomOrders","Dashboard")"
+                           class="w-full text-left flex items-center justify-between">
+
+                            <div class="flex gap-3 items-center">
+                                <span>📦</span>
+                                <span>Customer Orders</span>
+                            </div>
+
+                            <span>›</span>
+                        </a>
+                    </li>
+
+                    <li class="hover:text-white flex justify-between relative">
+                        <a href="@Url.Action("LogOut","Accounts")"
+                           class="w-full text-left flex items-center justify-between px-2 py-2">
+
+                            <div class="flex gap-3 items-center">
+                                <span>🚪</span>
+                                <span>Logout</span>
+                            </div>
+
+                            <span>›</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+
+
+        </aside>
+
+
+
+
+        <!-- Mobile Overlay -->
+        <div id="overlay" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-black bg-opacity-40 z-40"></div>
+
+        <!-- MAIN AREA -->
+        <div class="flex-1 md:ml-64">
+
+            <!-- HEADER -->
+            <header class="bg-white shadow-sm w-full flex items-center justify-between px-4 py-3">
+
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="text-gray-600 text-2xl md:hidden">&#9776;</button>
+
+                    <div class="relative hidden sm:block">
+                        <input type="text" placeholder="Search..."
+                               class="border border-gray-200 bg-gray-100 rounded-md w-64 py-2 pl-3 pr-8 focus:ring-blue-200" />
+                        <span class="absolute right-2 top-2.5 text-gray-500 text-lg">🔍</span>
+                    </div>
+                </div>
+
+
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <div class="flex items-center gap-2 cursor-pointer">
+
+                        <!-- Delivery Truck SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                             stroke="currentColor"
+                             class="w-6 h-6 text-gray-600">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M3.75 9V6a2.25 2.25 0 012.25-2.25h7.5A2.25 2.25 0 0115.75 6v3m0 0h2.62c.47 0 .92.2 1.24.55l2.63 2.95c.23.26.36.6.36.95v3a2.25 2.25 0 01-2.25 2.25h-.75m-4-9H3.75m12 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm-9 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                        </svg>
+
+                        <!-- Shopping Cart SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                             stroke="currentColor"
+                             class="w-6 h-6 text-gray-600">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M2.25 3h1.5l1.5 12.75A2.25 2.25 0 007.5 18h9a2.25 2.25 0 002.25-2.25L19.5 6H4.5m3 15a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm12 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                        </svg>
+
+                        <!-- User Avatar -->
+                        <img src="https://i.pravatar.cc/40" class="w-9 h-9 rounded-full">
+
+                        @{
+                            var sess = Session["FirstName"];
+                        }
+
+
+                        <span class="hidden sm:block font-medium">@sess</span>
+
+                    </div>
+                </div>
+
+
+
+            </header>
+
+            <!-- CONTENT -->
+            <main class="p-6 flex flex-col lg:flex-row gap-6">
+
+                @if (TempData["OrderSuccess"] != null)
+                {
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mb-4">
+                        <strong>Success!</strong> @TempData["OrderSuccess"]
+                    </div>
+                }
+                <!-- LEFT SIDE MAIN CONTENT (FULL WIDTH) -->
+                <div id="contentArea" class="bg-white p-6 rounded-xl shadow flex-1 min-h-[400px]">
+
+                    <h1 class="text-2xl font-semibold mb-4">Welcome Back 👋</h1>
+                    <div class="p-6">
+
+                        <!-- HEADER -->
+                        <div class="mb-6">
+                            <h1 class="text-3xl font-bold flex items-center gap-3">
+                                🛒 Shopping Cart
+                            </h1>
+                            <p class="text-gray-500">Review your items before checkout</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                            <!-- LEFT CART ITEMS -->
+                            <div class="lg:col-span-2 space-y-6">
+
+                                @if (Model == null || !Model.Any())
+                                {
+                                    <!-- EMPTY CART -->
+                                    <div class="bg-white rounded-xl shadow-md p-8 text-center">
+                                        <h2 class="text-2xl font-semibold text-gray-700 mb-2">
+                                            🛒 Your cart is empty
+                                        </h2>
+
+                                        <p class="text-gray-500 mb-6">
+                                            Looks like you haven’t added anything to your cart yet.
+                                        </p>
+
+                                        <a href="@Url.Action("Shop","Home")"
+                                           class="inline-block bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition">
+                                            Continue Shopping
+                                        </a>
+                                    </div>
+                                }
+                                else
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        <div class="bg-white rounded-xl shadow-md p-4 flex gap-4 items-center">
+
+                                            <!-- IMAGE -->
+                                            <img src="~/FrontEnd/DataImages/@item.Document"
+                                                 class="w-24 h-24 rounded-lg object-cover border" />
+
+                                            <!-- DETAILS -->
+                                            <div class="flex-1">
+                                                <h2 class="font-semibold text-lg">
+                                                    @item.DescriptionField1
+                                                </h2>
+
+                                                <p class="text-gray-500 text-sm">
+                                                    @item.DescriptionField2
+                                                </p>
+
+                                                <div class="mt-3 flex items-center gap-4">
+
+                                                    <!-- PRICE -->
+                                                    <span class="font-bold text-red-600 text-lg">
+                                                        $100
+                                                    </span>
+
+                                                    <!-- QTY -->
+                                                    <div class="flex items-center gap-2 bg-gray-100 rounded-lg px-2 py-1">
+                                                        <a href="@Url.Action("DecreaseQty","Cart", new { id = item.Cart_id })"
+                                                           class="px-2 text-lg">−</a>
+
+                                                        <span class="font-semibold">@item.Qty</span>
+
+                                                        <a href="@Url.Action("IncreaseQty","Cart", new { id = item.Cart_id })"
+                                                           class="px-2 text-lg">+</a>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <!-- REMOVE -->
+                                            <a href="@Url.Action("RemoveFromCart","Dashboard", new { cartId = item.Cart_id })"
+                                               class="text-gray-600 hover:text-red-600 text-2xl">
+                                                ✕
+                                            </a>
+
+                                        </div>
+                                    }
+                                }
+
+                            </div>
+
+                            @if (Model == null || !Model.Any())
+                            {
+                                <!-- RIGHT SUMMARY -->
+
+                            }
+                            else
+                            {
+                                <div class="bg-white rounded-xl shadow-lg p-6 h-fit">
+
+                                    <h3 class="text-xl font-semibold mb-4">Order Summary</h3>
+
+                                    <div class="space-y-3 text-gray-700">
+
+                                        <div class="flex justify-between">
+                                            <span>Subtotal</span>
+                                            @*  <span>$@Model.Sum(x => x.Price * x.Qty)</span>*@
+                                        </div>
+
+                                        <div class="flex justify-between">
+                                            <span>Shipping</span>
+                                            <span>$4.99</span>
+                                        </div>
+
+                                        <div class="flex justify-between">
+                                            <span>Tax</span>
+                                            <span>$2.50</span>
+                                        </div>
+                                    </div>
+
+                                    <hr class="my-4">
+
+                                    <div class="flex justify-between text-lg font-bold">
+                                        <span>Total</span>
+                                        <span>
+                                            @*$@(Model.Sum(x => x.Price * x.Qty) + 4.99m + 2.50m)*@
+                                        </span>
+                                    </div>
+
+                                    <a href="@Url.Action("Checkout", "Dashboard", new { id = Session["Account_id"] })"
+                                       class="block mt-6 bg-blue-600 hover:bg-blue-700 text-white text-center py-3 rounded-xl font-medium shadow">
+                                        Proceed to Checkout →
+                                    </a>
+
+
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+
+                <!-- RIGHT SIDE PROMOTIONAL IMAGES (UNCHANGED - same look) -->
+                <div class="w-full lg:w-72 flex flex-col gap-6">
+
+                    <div class="bg-white rounded-xl shadow p-4">
+                        <img src="~/FrontEnd/Images/promotion1.jpg"
+                             class="rounded-lg w-full">
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow p-4">
+                        <img src="~/FrontEnd/Images/promotion2.jpg"
+                             class="rounded-lg w-full">
+                    </div>
+
+                </div>
+
+            </main>
+
+
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+    </script>
+
+
+
+
+
+
+
+</body>
+</html>

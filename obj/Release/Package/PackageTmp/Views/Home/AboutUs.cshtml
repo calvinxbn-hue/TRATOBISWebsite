@@ -1,0 +1,862 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tratobis Header</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link href="~/FrontEnd/HomePageStyle.css" rel="stylesheet" />
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Top Bar -->
+    <div class="bg-[#245F72] text-center text-sm py-2 text-white">
+        Free Shipping <span class="font-semibold">on order</span> over $100
+    </div>
+
+
+    <header class="bg-[#0E4A5A] text-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="@Url.Action("index", "Home")">
+                <div class="flex items-center space-x-2">
+                    <img src="~/FrontEnd/Images/storelogo.png" alt="Logo" class="h-8" />
+                </div>
+            </a>
+
+            <!-- Search Bar (hidden on small screens) -->
+            <div class="hidden lg:flex w-1/2">
+                <input type="text"
+                       placeholder="Search for Products"
+                       class="w-full p-2 rounded-l-md text-gray-800 focus:outline-none" />
+                <select class="bg-[#0E4A5A] border-l border-[#1F596E] text-white px-3 py-2 rounded-none">
+                    <option>All Categories</option>
+                    <option>Electronics</option>
+                    <option>Accessories</option>
+                    <option>Clothing</option>
+                </select>
+                <button class="bg-[#1F596E] px-4 rounded-r-md">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <!-- Icons + Toggle -->
+            <div class="flex items-center space-x-4 text-xl">
+                <!-- My Account -->
+                @{
+                    var role = Session["Roles"]?.ToString();
+                }
+
+                @if (role == "Users")
+                {
+                    <a href="@Url.Action("UserDashboard", "Dashboard")"
+                       class="flex items-center space-x-1 cursor-pointer">
+                        <i class="fas fa-user"></i>
+                        <span class="text-sm hidden sm:inline">My Account</span>
+                    </a>
+                }
+                else if (role == "Admin")
+                {
+                    <a href="@Url.Action("AdminDashboard", "Dashboard")"
+                       class="flex items-center space-x-1 cursor-pointer">
+                        <i class="fas fa-user"></i>
+                        <span class="text-sm hidden sm:inline">My Account</span>
+                    </a>
+                }
+                else
+                {
+                    <div class="account-btn flex items-center space-x-1 cursor-pointer">
+                        <i class="fas fa-user"></i>
+                        <span class="text-sm hidden sm:inline">My Account</span>
+                    </div>
+                }
+
+                <!-- Favourite -->
+                @if (role == "Users")
+                {
+                    <a href="@Url.Action("ShowWishList", "WishList")">
+                        <i class="fas fa-heart cursor-pointer"></i>
+                    </a>
+                }
+                else if (role == "Admin")
+                {
+                }
+
+                else
+                {
+                    <button type="button" class="account-btn">
+                        <i class="fas fa-heart cursor-pointer"></i>
+                    </button>
+                }
+
+
+
+                @if (role == "Users")
+                {
+                    <a href="@Url.Action("ViewCart", "Cart")">
+                        <div class="relative cursor-pointer">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="absolute -top-2 -right-2 bg-[#E86C00] text-white text-xs font-bold rounded-full px-1.5">
+
+                            </span>
+                        </div>
+                    </a>
+                }
+
+                else if (role == "Admin")
+                {
+                }
+                else
+                {
+                    <button type="button" class="account-btn">
+                        <div class="relative cursor-pointer">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="absolute -top-2 -right-2 bg-[#E86C00] text-white text-xs font-bold rounded-full px-1.5">
+
+                            </span>
+                        </div>
+                    </button>
+                }
+
+
+                <!-- Cart -->
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="text-2xl focus:outline-none md:hidden">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Search Bar -->
+        <div class="lg:hidden px-4 pb-2">
+            <div class="flex">
+                <input type="text"
+                       placeholder="Search for Products"
+                       class="w-full p-2 rounded-l-md text-gray-800 focus:outline-none" />
+                <select class="bg-[#0E4A5A] border-l border-[#1F596E] text-white px-2 py-2 rounded-none text-sm">
+                    <option>All</option>
+                    <option>Electronics</option>
+                    <option>Accessories</option>
+                    <option>Clothing</option>
+                </select>
+                <button class="bg-[#1F596E] px-4 rounded-r-md">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Section -->
+        <nav id="mobile-menu"
+             class="hidden flex-col bg-[#0E4A5A] text-sm text-white space-y-2 px-4 py-3 border-t border-[#1F596E] md:flex md:flex-row md:items-center md:justify-start md:space-y-0 md:space-x-6 md:px-10 md:py-3">
+            <a href="@Url.Action("index", "Home")" class="block text-center md:w-auto hover:underline">HOME</a>
+
+            <!-- CATEGORIES with dropdown (Click to open) --> <div class="relative"> <button id="category-btn" class="block w-full text-center md:w-auto hover:underline focus:outline-none"> CATEGORIES </button> <!-- Dropdown --> <ul id="category-menu" class="hidden md:absolute md:left-0 md:mt-2 md:w-48 md:rounded-md md:shadow-lg md:z-50 bg-white text-gray-800 w-full md:w-48 mt-2 border-t border-gray-300 md:border-none"> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category1</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category2</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category3</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category4</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category5</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category6</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category7</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category8</a></li> </ul> </div> <!-- PAGES with dropdown (Click to open) --> <div class="relative"> <button id="pages-btn" class="block w-full text-center md:w-auto hover:underline focus:outline-none"> PAGES </button> <!-- Dropdown --> <ul id="pages-menu" class="hidden md:absolute md:left-0 md:mt-2 md:w-48 md:rounded-md md:shadow-lg md:z-50 bg-white text-gray-800 w-full md:w-48 mt-2 border-t border-gray-300 md:border-none"> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">Brands</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">Offer</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">Service and Repairs</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">News</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">Connect & Digi</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">Outlet</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">ProfiStore</a></li> </ul> </div>
+            <a href="@Url.Action("Shop", "Home")" class="block w-full text-center md:w-auto hover:underline">SHOP</a>
+            <a href="@Url.Action("AboutUs", "Home")" class="block w-full text-center md:w-auto hover:underline">ABOUT US</a>
+            <a href="@Url.Action("Contact", "Home")" class="block w-full text-center md:w-auto hover:underline">CONTACT US</a>
+        </nav>
+
+    </header>
+    @if (TempData["Error"] != null)
+    {
+        <div id="alert-box"
+             class="fixed top-4 left-1/2 transform -translate-x-1/2 z-[9999]
+                bg-red-100 border border-red-400 text-red-700
+                px-6 py-3 rounded-lg shadow-lg transition-opacity duration-500">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div id="alert-box"
+             class="fixed top-4 left-1/2 transform -translate-x-1/2 z-[9999]
+                bg-green-100 border border-green-400 text-green-700
+                px-6 py-3 rounded-lg shadow-lg transition-opacity duration-500">
+            @TempData["Success"]
+        </div>
+    }
+
+
+    <!-- ✅ LOGIN / SIGNUP MODAL -->
+    <div id="auth-modal"
+         class="fixed inset-0 hidden bg-black bg-opacity-60 flex items-center justify-center z-50">
+        <div class="bg-white w-11/12 max-w-sm rounded-lg shadow-lg p-6 relative">
+            <!-- Close Button -->
+            <button id="close-modal"
+                    class="absolute top-2 right-3 text-gray-600 hover:text-black text-xl">
+                &times;
+            </button>
+
+            <!-- Login Form -->
+            <div id="login-form">
+                <h2 class="text-2xl font-semibold text-center mb-4 text-[#0E4A5A]">
+                    Login
+                </h2>
+                <form method="post" action="@Url.Action("SignIn","Accounts")">
+                    @Html.AntiForgeryToken()
+                    <input type="email"
+                           placeholder="Email"
+                           name="Email"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <input type="password"
+                           placeholder="Password"
+                           name="Password"
+                           class="w-full border p-2 mb-4 rounded" />
+                    <button class="w-full bg-[#0E4A5A] text-white py-2 rounded hover:bg-[#1F596E]">
+                        Login
+                    </button>
+                </form>
+                <p class="text-center text-sm mt-3">
+                    Don’t have an account?
+                    <button id="show-signup"
+                            class="text-[#0E4A5A] font-semibold hover:underline">
+                        Sign Up
+                    </button>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form" class="hidden">
+                <h2 class="text-2xl font-semibold text-center mb-4 text-[#0E4A5A]">
+                    Sign Up
+                </h2>
+                <form method="post" action="@Url.Action("Registration","Accounts")">
+                    @Html.AntiForgeryToken()
+                    <input type="text"
+                           placeholder="First Name"
+                           name="FirstName"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <input type="text"
+                           placeholder="Last Name"
+                           name="LastName"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <input type="text"
+                           placeholder="Contact Number"
+                           name="ContactNumber"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <input type="email"
+                           placeholder="Email"
+                           name="Email"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <input type="password"
+                           placeholder="Password"
+                           name="newPassword"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <button class="w-full bg-[#0E4A5A] text-white py-2 rounded hover:bg-[#1F596E]">
+                        Sign Up
+                    </button>
+                </form>
+                <p class="text-center text-sm mt-3">
+                    Already have an account?
+                    <button id="show-login"
+                            class="text-[#0E4A5A] font-semibold hover:underline">
+                        Login
+                    </button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const accountBtns = document.querySelectorAll(".account-btn");
+            const modal = document.getElementById("auth-modal");
+            const closeModal = document.getElementById("close-modal");
+            const loginForm = document.getElementById("login-form");
+            const signupForm = document.getElementById("signup-form");
+            const showSignup = document.getElementById("show-signup");
+            const showLogin = document.getElementById("show-login");
+
+            accountBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    modal.classList.remove("hidden");
+                });
+            });
+
+            closeModal.addEventListener("click", () => modal.classList.add("hidden"));
+
+            showSignup.addEventListener("click", () => {
+                loginForm.classList.add("hidden");
+                signupForm.classList.remove("hidden");
+            });
+
+            showLogin.addEventListener("click", () => {
+                signupForm.classList.add("hidden");
+                loginForm.classList.remove("hidden");
+            });
+
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) modal.classList.add("hidden");
+            });
+
+        });
+    </script>
+
+
+
+
+
+    <script>
+        const pagesBtn = document.getElementById("pages-btn");
+        const pagesMenu = document.getElementById("pages-menu");
+
+        // Toggle Pages dropdown on click
+        pagesBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            pagesMenu.classList.toggle("hidden");
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!pagesBtn.contains(e.target) && !pagesMenu.contains(e.target)) {
+                pagesMenu.classList.add("hidden");
+            }
+        });
+    </script>
+
+    <!-- Script -->
+    <script>
+        const catBtn = document.getElementById("category-btn");
+        const catMenu = document.getElementById("category-menu");
+
+        // Click to toggle dropdown
+        catBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            catMenu.classList.toggle("hidden");
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!catBtn.contains(e.target) && !catMenu.contains(e.target)) {
+                catMenu.classList.add("hidden");
+            }
+        });
+    </script>
+
+
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const icon = menuBtn.querySelector('i');
+
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('block');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('block');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            }
+        });
+
+        // Optional: close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('block');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            }
+        });
+    </script>
+
+    <!-- ABOUT HERO SECTION -->
+    <section class="relative bg-[#0E4A5A] text-white py-16 md:py-24">
+        <div class="container mx-auto px-6 md:px-12 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">About TRATOBIS</h1>
+            <p class="text-gray-200 max-w-3xl mx-auto text-sm md:text-base">
+                Everything for business — ALLES FÜRS GEWERBE
+            </p>
+        </div>
+
+        <!-- Decorative Wave -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none rotate-180">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-12 fill-white/10">
+                <path d="M321.39,56.44C180.12,34.16,69.23,50.07,0,70.61V120H1200V95.8C1051.52,55.18,813.66,101.33,646.45,77.74,512.39,58.89,429.9,68.72,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="bg-white py-16 md:py-24">
+        <div class="container mx-auto px-6 md:px-12 max-w-5xl">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Story</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    Every great business begins with a simple idea — to make work smarter, faster, and more reliable.
+                </p>
+            </div>
+
+            <div class="space-y-6 text-gray-700 leading-relaxed text-sm md:text-base">
+                <p>
+                    TRATOBIS was founded with the mission to provide high-quality tools and industrial solutions that empower professionals across industries.
+                    From construction and manufacturing to maintenance and repair, we deliver products designed for those who build the future with their hands.
+                </p>
+                <p>
+                    What started as a small trading company has evolved into a trusted partner for businesses of all sizes. Guided by our motto,
+                    <strong>“ALLES FÜRS GEWERBE”</strong> — everything for business — TRATOBIS offers an extensive selection of tools, equipment,
+                    and accessories sourced from leading international brands. We focus on precision, performance, and reliability, ensuring that
+                    every product we offer meets the highest professional standards.
+                </p>
+                <p>
+                    Over the years, our dedication to excellence and customer satisfaction has earned the confidence of craftsmen, technicians,
+                    and industrial buyers throughout Europe. Whether it’s a single tool or a complete workshop setup, we approach every order
+                    with care and attention to detail, providing personalized service and expert advice.
+                </p>
+                <p>
+                    At TRATOBIS, we believe tools are more than just metal and mechanics — they are instruments of progress. Our team continues
+                    to expand our portfolio with innovative products that combine German precision with global engineering excellence.
+                    Sustainability, durability, and value drive everything we do.
+                </p>
+                <p>
+                    As we look to the future, our goal remains clear: to strengthen partnerships, embrace new technologies, and keep delivering
+                    everything businesses need to succeed — <strong>ALLES FÜRS GEWERBE.</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US SECTION -->
+    <section class="bg-gray-50 py-16 md:py-24">
+        <div class="container mx-auto px-6 md:px-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12 text-center">Why Choose Us</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Fast Delivery -->
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition text-center">
+                    <div class="text-[#0E4A5A] text-4xl mb-4"><i class="fas fa-shipping-fast"></i></div>
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800">Fast Delivery</h3>
+                    <p class="text-gray-600 text-sm">FAST & RELIABLE SHIPPING</p>
+                    <p class="text-gray-500 mt-3 text-sm">
+                        We know that time matters in every business. That’s why TRATOBIS ensures quick, reliable,
+                        and well-tracked delivery of your orders — straight to your workshop or job site.
+                    </p>
+                </div>
+
+                <!-- Money Back Guarantee -->
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition text-center">
+                    <div class="text-[#0E4A5A] text-4xl mb-4"><i class="fas fa-undo-alt"></i></div>
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800">Money Back Guarantee</h3>
+                    <p class="text-gray-600 text-sm">QUALITY YOU CAN TRUST</p>
+                    <p class="text-gray-500 mt-3 text-sm">
+                        Every product meets strict quality standards. If it’s not right, we make it right — that’s our promise.
+                        Fair returns and guaranteed satisfaction for all customers.
+                    </p>
+                </div>
+
+                <!-- Dedicated Support -->
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition text-center">
+                    <div class="text-[#0E4A5A] text-4xl mb-4"><i class="fas fa-headset"></i></div>
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800">Dedicated Support</h3>
+                    <p class="text-gray-600 text-sm">24/7 PROFESSIONAL ASSISTANCE</p>
+                    <p class="text-gray-500 mt-3 text-sm">
+                        Our expert team is here for you — before, during, and after your purchase.
+                        We provide professional support to keep your business running smoothly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="bg-[#0E4A5A] text-white py-16 md:py-20 text-center">
+        <div class="container mx-auto px-6 md:px-12">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Build the Future?</h2>
+            <p class="text-gray-200 mb-8 max-w-2xl mx-auto">
+                Partner with TRATOBIS for world-class tools, equipment, and industrial solutions trusted by professionals across Europe.
+            </p>
+            <a href="@Url.Action("Contact", "Home")" class="bg-white text-[#0E4A5A] font-semibold px-8 py-3 rounded-md hover:bg-gray-100 transition shadow-md">
+                Contact Us →
+            </a>
+        </div>
+    </section>
+
+
+    <!-- 🔥 Current Promotions Section -->
+    <section class="bg-white py-14">
+        <div class="container mx-auto px-6 md:px-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8 text-center">
+                Current Promotions
+            </h2>
+
+            <!-- Promotions Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Promotion 1 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition">
+                    <img src="~/FrontEnd/Images/promotion1.jpg" alt="Fischer Promo"
+                         class="w-full h-[30rem] object-cover group-hover:scale-105 transition duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 text-white">
+                        <p class="text-xs opacity-80 mb-1">ONLY 5 DAYS LEFT</p>
+                        <h3 class="text-xl font-semibold">Fischer Box Sets – New Design!</h3>
+                    </div>
+                </div>
+
+                <!-- Promotion 2 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition">
+                    <img src="~/FrontEnd/Images/promotion2.jpg" alt="Stanley Promo"
+                         class="w-full h-[30rem] object-cover group-hover:scale-105 transition duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 text-white">
+                        <p class="text-xs opacity-80 mb-1">ONLY 6 DAYS LEFT</p>
+                        <h3 class="text-xl font-semibold">Stanley Gift – Get Free Tools!</h3>
+                    </div>
+                </div>
+
+                <!-- Promotion 3 -->
+                <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition">
+                    <img src="~/FrontEnd/Images/promotion3.jpg" alt="Karcher Promo"
+                         class="w-full h-[30rem] object-cover group-hover:scale-105 transition duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-6 text-white">
+                        <p class="text-xs opacity-80 mb-1">ONLY 7 DAYS LEFT</p>
+                        <h3 class="text-xl font-semibold">20% OFF on Kärcher Tools</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="bg-gradient-to-b from-gray-100 to-white py-16">
+        <div class="container mx-auto px-6 md:px-12 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8">
+                Explore Our Tools in Action 🔧
+            </h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-10">
+                Watch how our latest tools and gear perform in real-world conditions — precision, power, and reliability you can count on.
+            </p>
+
+            <div class="relative w-full max-w-6xl mx-auto rounded-2xl overflow-hidden shadow-2xl">
+                <div class="w-full" style="position:relative; padding-bottom:60%; height:0; overflow:hidden; border-radius:1rem;">
+                    <iframe class="absolute top-0 left-0 w-full h-full rounded-2xl"
+                            src="https://www.youtube.com/embed/zAzOhsNXZsc"
+                            title="Tools and Gear Showcase"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Brand Section -->
+    <section class="py-10 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+
+            <!-- Heading -->
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8">
+                Discover Our <span class="text-black">Brand Partners</span>
+            </h2>
+
+            <!-- Brand Logos Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center justify-center">
+
+                <img src="https://dummyimage.com/200x80/000/fff.png&text=STIER" alt="STIER" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+                <img src="https://dummyimage.com/200x80/111/fff.png&text=Metabo" alt="Metabo" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+                <img src="https://dummyimage.com/200x80/222/fff.png&text=Hazet" alt="Hazet" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+                <img src="https://dummyimage.com/200x80/333/fff.png&text=Bosch" alt="Bosch" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+                <img src="https://dummyimage.com/200x80/444/fff.png&text=Festool" alt="Festool" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+                <img src="https://dummyimage.com/200x80/555/fff.png&text=Zarges" alt="Zarges" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+
+                <img src="https://dummyimage.com/200x80/666/fff.png&text=Makita" alt="Makita" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+                <img src="https://dummyimage.com/200x80/777/fff.png&text=Kranzle" alt="Kranzle" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+                <img src="https://dummyimage.com/200x80/888/fff.png&text=KS+Tools" alt="KS Tools" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+                <img src="https://dummyimage.com/200x80/999/fff.png&text=Fischer" alt="Fischer" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+                <img src="https://dummyimage.com/200x80/aaa/fff.png&text=Fein" alt="Fein" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+                <img src="https://dummyimage.com/200x80/bbb/fff.png&text=DeWalt" alt="DeWalt" class="mx-auto h-12 object-contain grayscale hover:grayscale-0 transition duration-300">
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+
+            <!-- Heading -->
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+                What Our Customers Say
+            </h2>
+            <p class="text-gray-600 mb-14">
+                Trusted by professionals, engineers, and builders across the world.
+            </p>
+
+            <!-- Testimonials Grid -->
+            <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+
+                <!-- Testimonial 1 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 rounded-full bg-yellow-500 flex items-center justify-center text-white font-bold text-lg mr-4">
+                            A
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold text-gray-800">Alexander Schmidt</h4>
+                            <p class="text-sm text-gray-500">Berlin, Germany</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-sm leading-relaxed mb-5 italic">
+                        “Excellent service and top-quality tools. The packaging was professional, and delivery was faster than expected. Will order again soon.”
+                    </p>
+                    <div class="flex justify-center text-yellow-400 text-lg">
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star-half"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-lg mr-4">
+                            E
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold text-gray-800">Emma Johansson</h4>
+                            <p class="text-sm text-gray-500">Stockholm, Sweden</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-sm leading-relaxed mb-5 italic">
+                        “Superb quality products and fantastic customer support. They truly care about their clients and deliver exactly what’s promised.”
+                    </p>
+                    <div class="flex justify-center text-yellow-400 text-lg">
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 rounded-full bg-green-600 flex items-center justify-center text-white font-bold text-lg mr-4">
+                            M
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold text-gray-800">Marco Rossi</h4>
+                            <p class="text-sm text-gray-500">Milan, Italy</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-sm leading-relaxed mb-5 italic">
+                        “The best online experience I’ve had for industrial tools. Their attention to detail and support team make them stand out from the rest.”
+                    </p>
+                    <div class="flex justify-center text-yellow-400 text-lg">
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-white font-bold text-lg mr-4">
+                            S
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold text-gray-800">Sophie Laurent</h4>
+                            <p class="text-sm text-gray-500">Paris, France</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-sm leading-relaxed mb-5 italic">
+                        “Amazing experience! The website is easy to navigate, and the order tracking is super reliable. My go-to supplier from now on.”
+                    </p>
+                    <div class="flex justify-center text-yellow-400 text-lg">
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star-half"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center text-white font-bold text-lg mr-4">
+                            D
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold text-gray-800">David Brown</h4>
+                            <p class="text-sm text-gray-500">London, UK</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-sm leading-relaxed mb-5 italic">
+                        “Great communication and outstanding customer care. The variety of tools available here is unmatched. Highly recommended.”
+                    </p>
+                    <div class="flex justify-center text-yellow-400 text-lg">
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 6 -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-lg mr-4">
+                            L
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-semibold text-gray-800">Lucas Fernández</h4>
+                            <p class="text-sm text-gray-500">Madrid, Spain</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-sm leading-relaxed mb-5 italic">
+                        “Very efficient delivery service and genuine products. Everything arrived perfectly packed and on schedule. Excellent experience.”
+                    </p>
+                    <div class="flex justify-center text-yellow-400 text-lg">
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                        <i class="bx bxs-star"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1F5C72] text-white pt-12 pb-6 text-sm">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+            <!-- CONTACT INFO -->
+            <div>
+                <h2 class="font-bold text-lg mb-4">CONTACT INFO</h2>
+                <div class="space-y-2 text-gray-200">
+                    <div>
+                        <p class="font-semibold">ADDRESS</p>
+                        <p class="text-gray-300">45 Industrial Drive, Toolaville, USA</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">PHONE</p>
+                        <p class="text-gray-300">Toll Free (800) 555-TOOLS</p>
+                        <p class="text-gray-300">Mobile: +1-987-654-3210</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">EMAIL</p>
+                        <p class="text-gray-300">support@toolgear.com</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">WORKING DAYS</p>
+                        <p class="text-gray-300">Mon - FRI / 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHOP CATEGORIES -->
+            <div>
+                <h2 class="font-bold text-lg mb-4">SHOP CATEGORIES</h2>
+                <ul class="space-y-2 text-gray-300">
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Power Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Hand Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Safety Gear</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Tool Storage</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Measuring Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Workshop Equipment</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Outdoor Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Automotive Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Electrical Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Construction Gear</li>
+                </ul>
+            </div>
+
+            <!-- POPULAR TAGS -->
+            <div>
+                <h2 class="font-bold text-lg mb-4">POPULAR TAGS</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Drills</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Wrenches</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Safety Gloves</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Tool Kits</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Screwdrivers</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Saws</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Power Drivers</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Ladders</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Protective Gear</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Measuring Tape</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Socket Sets</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Work Lights</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Tool Belts</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Cutting Tools</span>
+                </div>
+            </div>
+
+            <!-- STAY INFORMED -->
+            <div>
+                <h2 class="font-bold text-lg mb-4">STAY INFORMED</h2>
+                <form class="space-y-3">
+                    <input type="email" placeholder="Enter Your Email"
+                           class="w-full px-4 py-2 rounded-full bg-transparent border border-gray-300 text-gray-100 placeholder-gray-300 focus:outline-none focus:border-white" />
+                    <button type="submit"
+                            class="w-full bg-white text-[#1F5C72] font-semibold py-2 hover:bg-gray-200 transition rounded-sm">
+                        SUBSCRIBE
+                    </button>
+                </form>
+                <p class="text-gray-300 mt-3 text-sm">
+                    Subscribe to get the latest tool releases, maintenance tips, and exclusive offers.
+                </p>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-gray-500 my-6 mx-4"></div>
+
+        <!-- Bottom Bar -->
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between space-y-3 md:space-y-0 text-gray-300 text-sm">
+            <p>Copyright © 2025 All rights reserved.</p>
+            <div class="flex items-center space-x-2">
+                <img src="~/FrontEnd/Images/visa.jpg" alt="Visa" class="h-6" />
+                <img src="~/FrontEnd/Images/paypal.jpg" alt="PayPal" class="h-6" />
+                <img src="~/FrontEnd/Images/mastercard.jpg" alt="MasterCard" class="h-6" />
+                <img src="~/FrontEnd/Images/american-express.jpg" alt="AmEx" class="h-6" />
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+
+    <script>
+        setTimeout(() => {
+            const alertBox = document.getElementById('alert-box');
+            if (alertBox) {
+                alertBox.style.opacity = '0';
+                setTimeout(() => alertBox.remove(), 500);
+            }
+        }, 3000); // ⏱ 3 seconds
+    </script>
+</body>
+</html>

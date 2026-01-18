@@ -1,0 +1,146 @@
+﻿@model IEnumerable<TRATOBIS.Models.Users>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users | Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- MOBILE OVERLAY -->
+        <div id="overlay" class="fixed inset-0 bg-black/40 z-20 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-white border-r transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <div class="h-16 flex items-center px-6 font-bold text-xl text-blue-600">AdminDashboard</div>
+            <nav class="px-4 space-y-2 text-sm">
+                <a href="@Url.Action("AdminDashboard","Dashboard")" class="block px-3 py-2 rounded-lg bg-blue-50 text-blue-600">Dashboard</a>
+                <details class="group">
+                    <summary class="cursor-pointer px-3 py-2 rounded-lg hover:bg-gray-100">Catalog</summary>
+                    <div class="ml-4 mt-2 space-y-1">
+                        <a href="@Url.Action("product","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Products</a>
+                        <a href="@Url.Action("Category","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Categories</a>
+                        <a href="@Url.Action("Atributes","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Attributes</a>
+                        <a href="@Url.Action("Availablity","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Availability</a>
+                        <a href="@Url.Action("ProductReviews","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Product Reviews</a>
+                        <a href="@Url.Action("ProductOption","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Product Options</a>
+                        <a href="@Url.Action("ProductLists","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Product Lists</a>
+                        <a href="@Url.Action("ProductBarcode","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Product Barcode</a>
+                    </div>
+                </details>
+                <a href="@Url.Action("Users","Dashboard")" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Users</a>
+                <a href="@Url.Action("Adminsteration","Dashboard")" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Administration</a>
+                <a href="@Url.Action("Index","Home")" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Home</a>
+                <a href="@Url.Action("LogOut","Accounts")" class="block px-3 py-2 rounded-lg hover:bg-gray-100">LogOut</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN -->
+        <div class="flex-1 flex flex-col overflow-y-auto">
+
+            <!-- HEADER -->
+            <header class="h-16 bg-white border-b flex items-center justify-between px-4 lg:px-6">
+                <div class="flex items-center gap-3">
+                    <button class="lg:hidden" onclick="toggleSidebar()">☰</button>
+                    <h1 class="font-semibold text-lg">Users Management</h1>
+                </div>
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm">Add User</button>
+            </header>
+
+            <!-- CONTENT -->
+            <main class="p-6 space-y-6">
+
+                <!-- STATS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                    <div class="bg-white p-5 rounded-2xl shadow">
+                        <p class="text-sm text-gray-500">Total Users</p>
+                        <h2 class="text-2xl font-bold">1,284</h2>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow">
+                        <p class="text-sm text-gray-500">Admins</p>
+                        <h2 class="text-2xl font-bold">12</h2>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow">
+                        <p class="text-sm text-gray-500">Staff</p>
+                        <h2 class="text-2xl font-bold">46</h2>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow">
+                        <p class="text-sm text-gray-500">Customers</p>
+                        <h2 class="text-2xl font-bold">1,226</h2>
+                    </div>
+                </div>
+
+                <!-- FILTER BAR -->
+                <div class="bg-white rounded-2xl shadow p-4 flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+                    <input type="text" placeholder="Search name or email..." class="border rounded-lg px-3 py-2 text-sm w-full md:w-64" />
+                    <div class="flex gap-3 w-full md:w-auto">
+                        <select class="border rounded-lg px-3 py-2 text-sm w-full md:w-40">
+                            <option>Role</option>
+                            <option>Admin</option>
+                            <option>Staff</option>
+                            <option>Customer</option>
+                        </select>
+                        <select class="border rounded-lg px-3 py-2 text-sm w-full md:w-40">
+                            <option>Status</option>
+                            <option>Active</option>
+                            <option>Suspended</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- USERS TABLE -->
+                <div class="bg-white rounded-2xl shadow overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-gray-50 text-gray-600">
+                            <tr>
+                                <th class="px-4 py-3 text-left">Full Name</th>
+                                <th class="px-4 py-3 text-center">Email</th>
+                                <th class="px-4 py-3 text-center">Contact Number</th>
+
+                                <th class="px-4 py-3 text-center">Roles</th>
+                                <th class="px-4 py-3 text-center">Last Login</th>
+                                <th class="px-4 py-3 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        
+                        @foreach (var item in Model)
+                        {
+                        <tbody class="divide-y">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center">A</div>
+                                    <span>@item.FirstName @item.LastName</span>
+                                </td>
+                                <td class="text-center">@item.Email</td>
+                                <td class="text-center">@item.ContactNumber</td>
+                                <td class="text-center">@item.Roles</td>
+                                <td class="text-center">2 hours ago</td>
+                                <td class="text-center space-x-2">
+                                    <button class="text-blue-600">Edit</button>
+                                    <button class="text-red-500">Suspend</button>
+                                </td>
+                            </tr>
+                           
+                        </tbody>
+                        }
+                    </table>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('overlay').classList.toggle('hidden');
+        }
+    </script>
+
+</body>
+</html>

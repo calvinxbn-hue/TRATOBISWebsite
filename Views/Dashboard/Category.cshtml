@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categories | Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- MOBILE OVERLAY -->
+        <div id="overlay" class="fixed inset-0 bg-black/40 z-20 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-white border-r transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <div class="h-16 flex items-center px-6 font-bold text-xl text-blue-600">AdminDashboard</div>
+            <nav class="px-4 space-y-2 text-sm">
+                <a href="@Url.Action("AdminDashboard","Dashboard")" class="block px-3 py-2 rounded-lg bg-blue-50 text-blue-600">Dashboard</a>
+                <details class="group">
+                    <summary class="cursor-pointer px-3 py-2 rounded-lg hover:bg-gray-100">Catalog</summary>
+                    <div class="ml-4 mt-2 space-y-1">
+                        <a href="@Url.Action("product","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Products</a>
+                        <a href="@Url.Action("Category","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Categories</a>
+                        <a href="@Url.Action("Atributes","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Attributes</a>
+                        <a href="@Url.Action("Availablity","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Availability</a>
+                        <a href="@Url.Action("ProductReviews","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Product Reviews</a>
+                        <a href="@Url.Action("ProductOption","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Product Options</a>
+                        <a href="@Url.Action("ProductLists","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Product Lists</a>
+                        <a href="@Url.Action("ProductBarcode","Dashboard")" class="block px-3 py-2 rounded hover:bg-gray-100">Product Barcode</a>
+                    </div>
+                </details>
+                <a href="@Url.Action("Users","Dashboard")" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Users</a>
+                <a href="@Url.Action("Adminsteration","Dashboard")" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Administration</a>
+                <a href="@Url.Action("Index","Home")" class="block px-3 py-2 rounded-lg hover:bg-gray-100">Home</a>
+                <a href="@Url.Action("LogOut","Accounts")" class="block px-3 py-2 rounded-lg hover:bg-gray-100">LogOut</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN -->
+        <div class="flex-1 flex flex-col overflow-y-auto">
+
+            <!-- HEADER -->
+            <header class="h-16 bg-white border-b flex items-center justify-between px-4 lg:px-6">
+                <div class="flex items-center gap-3">
+                    <button class="lg:hidden" onclick="toggleSidebar()">☰</button>
+                    <h1 class="font-semibold text-lg">Categories</h1>
+                </div>
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm">+ Add Category</button>
+            </header>
+
+            <!-- CONTENT -->
+            <main class="p-6 space-y-6">
+
+                <!-- CATEGORY STATS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                    <div class="bg-white p-5 rounded-2xl shadow">
+                        <p class="text-sm text-gray-500">Total Categories</p>
+                        <h2 class="text-2xl font-bold">12</h2>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow">
+                        <p class="text-sm text-gray-500">Active Categories</p>
+                        <h2 class="text-2xl font-bold">9</h2>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow">
+                        <p class="text-sm text-gray-500">Hidden Categories</p>
+                        <h2 class="text-2xl font-bold">3</h2>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow">
+                        <p class="text-sm text-gray-500">Products Assigned</p>
+                        <h2 class="text-2xl font-bold">1,245</h2>
+                    </div>
+                </div>
+
+                <!-- CATEGORY TABLE -->
+                <div class="bg-white rounded-2xl shadow">
+                    <div class="p-4 border-b flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                        <input type="text" placeholder="Search categories..." class="border rounded-lg px-3 py-2 text-sm w-full md:w-64" />
+                        <select class="border rounded-lg px-3 py-2 text-sm w-full md:w-48">
+                            <option>All Status</option>
+                            <option>Active</option>
+                            <option>Hidden</option>
+                        </select>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-gray-50 text-gray-600">
+                                <tr>
+                                    <th class="px-4 py-3 text-left">Category Name</th>
+                                    <th class="px-4 py-3 text-center">Products</th>
+                                    <th class="px-4 py-3 text-center">Status</th>
+                                    <th class="px-4 py-3 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3">Electronics</td>
+                                    <td class="text-center">320</td>
+                                    <td class="text-center"><span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700">Active</span></td>
+                                    <td class="text-center space-x-2">
+                                        <button class="text-blue-600">Edit</button>
+                                        <button class="text-red-500">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3">Accessories</td>
+                                    <td class="text-center">210</td>
+                                    <td class="text-center"><span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700">Active</span></td>
+                                    <td class="text-center space-x-2">
+                                        <button class="text-blue-600">Edit</button>
+                                        <button class="text-red-500">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3">Wearables</td>
+                                    <td class="text-center">95</td>
+                                    <td class="text-center"><span class="px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-700">Hidden</span></td>
+                                    <td class="text-center space-x-2">
+                                        <button class="text-blue-600">Edit</button>
+                                        <button class="text-red-500">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3">Peripherals</td>
+                                    <td class="text-center">180</td>
+                                    <td class="text-center"><span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700">Active</span></td>
+                                    <td class="text-center space-x-2">
+                                        <button class="text-blue-600">Edit</button>
+                                        <button class="text-red-500">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('overlay').classList.toggle('hidden');
+        }
+    </script>
+
+</body>
+</html>

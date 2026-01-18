@@ -1,0 +1,667 @@
+﻿@model IEnumerable<TRATOBIS.Models.Products>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tratobis Header</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="~/FrontEnd/HomePageStyle.css" rel="stylesheet" />
+
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Top Bar -->
+    <div class="bg-[#245F72] text-center text-sm py-2 text-white">
+        Free Shipping <span class="font-semibold">on order</span> over $100
+    </div>
+
+
+    <header class="bg-[#0E4A5A] text-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="@Url.Action("index", "Home")">
+                <div class="flex items-center space-x-2">
+                    <img src="~/FrontEnd/Images/storelogo.png" alt="Logo" class="h-8" />
+                </div>
+            </a>
+
+            <!-- Search Bar (hidden on small screens) -->
+            <div class="hidden lg:flex w-1/2">
+                <input type="text"
+                       placeholder="Search for Products"
+                       class="w-full p-2 rounded-l-md text-gray-800 focus:outline-none" />
+                <select class="bg-[#0E4A5A] border-l border-[#1F596E] text-white px-3 py-2 rounded-none">
+                    <option>All Categories</option>
+                    <option>Electronics</option>
+                    <option>Accessories</option>
+                    <option>Clothing</option>
+                </select>
+                <button class="bg-[#1F596E] px-4 rounded-r-md">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <!-- Icons + Toggle -->
+            <div class="flex items-center space-x-4 text-xl">
+                <!-- My Account -->
+                @{
+                    var role = Session["Roles"]?.ToString();
+                }
+
+                @if (role == "Users")
+                {
+                    <a href="@Url.Action("UserDashboard", "Dashboard")"
+                       class="flex items-center space-x-1 cursor-pointer">
+                        <i class="fas fa-user"></i>
+                        <span class="text-sm hidden sm:inline">My Account</span>
+                    </a>
+                }
+                else if (role == "Admin")
+                {
+                    <a href="@Url.Action("AdminDashboard", "Dashboard")"
+                       class="flex items-center space-x-1 cursor-pointer">
+                        <i class="fas fa-user"></i>
+                        <span class="text-sm hidden sm:inline">My Account</span>
+                    </a>
+                }
+                else
+                {
+                    <div class="account-btn flex items-center space-x-1 cursor-pointer">
+                        <i class="fas fa-user"></i>
+                        <span class="text-sm hidden sm:inline">My Account</span>
+                    </div>
+                }
+
+                <!-- Favourite -->
+                @if (role == "Users")
+                {
+                    <a href="@Url.Action("ShowWishList", "WishList")">
+                        <i class="fas fa-heart cursor-pointer"></i>
+                    </a>
+                }
+                else if (role == "Admin")
+                {
+                }
+
+                else
+                {
+                    <button type="button" class="account-btn">
+                        <i class="fas fa-heart cursor-pointer"></i>
+                    </button>
+                }
+
+
+
+                @if (role == "Users")
+                {
+                    <a href="@Url.Action("ViewCart", "Cart")">
+                        <div class="relative cursor-pointer">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="absolute -top-2 -right-2 bg-[#E86C00] text-white text-xs font-bold rounded-full px-1.5">
+
+                            </span>
+                        </div>
+                    </a>
+                }
+
+                else if (role == "Admin")
+                {
+                }
+                else
+                {
+                    <button type="button" class="account-btn">
+                        <div class="relative cursor-pointer">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="absolute -top-2 -right-2 bg-[#E86C00] text-white text-xs font-bold rounded-full px-1.5">
+
+                            </span>
+                        </div>
+                    </button>
+                }
+
+
+                <!-- Cart -->
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="text-2xl focus:outline-none md:hidden">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Search Bar -->
+        <div class="lg:hidden px-4 pb-2">
+            <div class="flex">
+                <input type="text"
+                       placeholder="Search for Products"
+                       class="w-full p-2 rounded-l-md text-gray-800 focus:outline-none" />
+                <select class="bg-[#0E4A5A] border-l border-[#1F596E] text-white px-2 py-2 rounded-none text-sm">
+                    <option>All</option>
+                    <option>Electronics</option>
+                    <option>Accessories</option>
+                    <option>Clothing</option>
+                </select>
+                <button class="bg-[#1F596E] px-4 rounded-r-md">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Section -->
+        <nav id="mobile-menu"
+             class="hidden flex-col bg-[#0E4A5A] text-sm text-white space-y-2 px-4 py-3 border-t border-[#1F596E] md:flex md:flex-row md:items-center md:justify-start md:space-y-0 md:space-x-6 md:px-10 md:py-3">
+            <a href="@Url.Action("index", "Home")" class="block text-center md:w-auto hover:underline">HOME</a>
+
+            <!-- CATEGORIES with dropdown (Click to open) --> <div class="relative"> <button id="category-btn" class="block w-full text-center md:w-auto hover:underline focus:outline-none"> CATEGORIES </button> <!-- Dropdown --> <ul id="category-menu" class="hidden md:absolute md:left-0 md:mt-2 md:w-48 md:rounded-md md:shadow-lg md:z-50 bg-white text-gray-800 w-full md:w-48 mt-2 border-t border-gray-300 md:border-none"> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category1</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category2</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category3</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category4</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category5</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category6</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category7</a></li> <li><a href="category.html" class="block px-4 py-2 hover:bg-gray-200">Category8</a></li> </ul> </div> <!-- PAGES with dropdown (Click to open) --> <div class="relative"> <button id="pages-btn" class="block w-full text-center md:w-auto hover:underline focus:outline-none"> PAGES </button> <!-- Dropdown --> <ul id="pages-menu" class="hidden md:absolute md:left-0 md:mt-2 md:w-48 md:rounded-md md:shadow-lg md:z-50 bg-white text-gray-800 w-full md:w-48 mt-2 border-t border-gray-300 md:border-none"> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">Brands</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">Offer</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">Service and Repairs</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">News</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">Connect & Digi</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">Outlet</a></li> <li><a class="block px-4 py-2 hover:bg-gray-200" href="#">ProfiStore</a></li> </ul> </div>
+            <a href="@Url.Action("Shop", "Home")" class="block w-full text-center md:w-auto hover:underline">SHOP</a>
+            <a href="@Url.Action("AboutUs", "Home")" class="block w-full text-center md:w-auto hover:underline">ABOUT US</a>
+            <a href="@Url.Action("Contact", "Home")" class="block w-full text-center md:w-auto hover:underline">CONTACT US</a>
+        </nav>
+
+    </header>
+    @if (TempData["Error"] != null)
+    {
+        <div id="alert-box"
+             class="fixed top-4 left-1/2 transform -translate-x-1/2 z-[9999]
+            bg-red-100 border border-red-400 text-red-700
+            px-6 py-3 rounded-lg shadow-lg transition-opacity duration-500">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div id="alert-box"
+             class="fixed top-4 left-1/2 transform -translate-x-1/2 z-[9999]
+            bg-green-100 border border-green-400 text-green-700
+            px-6 py-3 rounded-lg shadow-lg transition-opacity duration-500">
+            @TempData["Success"]
+        </div>
+    }
+
+
+    <!-- ✅ LOGIN / SIGNUP MODAL -->
+    <div id="auth-modal"
+         class="fixed inset-0 hidden bg-black bg-opacity-60 flex items-center justify-center z-50">
+        <div class="bg-white w-11/12 max-w-sm rounded-lg shadow-lg p-6 relative">
+            <!-- Close Button -->
+            <button id="close-modal"
+                    class="absolute top-2 right-3 text-gray-600 hover:text-black text-xl">
+                &times;
+            </button>
+
+            <!-- Login Form -->
+            <div id="login-form">
+                <h2 class="text-2xl font-semibold text-center mb-4 text-[#0E4A5A]">
+                    Login
+                </h2>
+                <form method="post" action="@Url.Action("SignIn","Accounts")">
+                    @Html.AntiForgeryToken()
+                    <input type="email"
+                           placeholder="Email"
+                           name="Email"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <input type="password"
+                           placeholder="Password"
+                           name="Password"
+                           class="w-full border p-2 mb-4 rounded" />
+                    <button class="w-full bg-[#0E4A5A] text-white py-2 rounded hover:bg-[#1F596E]">
+                        Login
+                    </button>
+                </form>
+                <p class="text-center text-sm mt-3">
+                    Don’t have an account?
+                    <button id="show-signup"
+                            class="text-[#0E4A5A] font-semibold hover:underline">
+                        Sign Up
+                    </button>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form" class="hidden">
+                <h2 class="text-2xl font-semibold text-center mb-4 text-[#0E4A5A]">
+                    Sign Up
+                </h2>
+                <form method="post" action="@Url.Action("Registration","Accounts")">
+                    @Html.AntiForgeryToken()
+                    <input type="text"
+                           placeholder="First Name"
+                           name="FirstName"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <input type="text"
+                           placeholder="Last Name"
+                           name="LastName"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <input type="text"
+                           placeholder="Contact Number"
+                           name="ContactNumber"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <input type="email"
+                           placeholder="Email"
+                           name="Email"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <input type="password"
+                           placeholder="Password"
+                           name="newPassword"
+                           class="w-full border p-2 mb-3 rounded" />
+                    <button class="w-full bg-[#0E4A5A] text-white py-2 rounded hover:bg-[#1F596E]">
+                        Sign Up
+                    </button>
+                </form>
+                <p class="text-center text-sm mt-3">
+                    Already have an account?
+                    <button id="show-login"
+                            class="text-[#0E4A5A] font-semibold hover:underline">
+                        Login
+                    </button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const accountBtns = document.querySelectorAll(".account-btn");
+            const modal = document.getElementById("auth-modal");
+            const closeModal = document.getElementById("close-modal");
+            const loginForm = document.getElementById("login-form");
+            const signupForm = document.getElementById("signup-form");
+            const showSignup = document.getElementById("show-signup");
+            const showLogin = document.getElementById("show-login");
+
+            accountBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    modal.classList.remove("hidden");
+                });
+            });
+
+            closeModal.addEventListener("click", () => modal.classList.add("hidden"));
+
+            showSignup.addEventListener("click", () => {
+                loginForm.classList.add("hidden");
+                signupForm.classList.remove("hidden");
+            });
+
+            showLogin.addEventListener("click", () => {
+                signupForm.classList.add("hidden");
+                loginForm.classList.remove("hidden");
+            });
+
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) modal.classList.add("hidden");
+            });
+
+        });
+    </script>
+
+
+
+
+    <script>
+        const pagesBtn = document.getElementById("pages-btn");
+        const pagesMenu = document.getElementById("pages-menu");
+
+        // Toggle Pages dropdown on click
+        pagesBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            pagesMenu.classList.toggle("hidden");
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!pagesBtn.contains(e.target) && !pagesMenu.contains(e.target)) {
+                pagesMenu.classList.add("hidden");
+            }
+        });
+    </script>
+
+    <!-- Script -->
+    <script>
+        const catBtn = document.getElementById("category-btn");
+        const catMenu = document.getElementById("category-menu");
+
+        // Click to toggle dropdown
+        catBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            catMenu.classList.toggle("hidden");
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!catBtn.contains(e.target) && !catMenu.contains(e.target)) {
+                catMenu.classList.add("hidden");
+            }
+        });
+    </script>
+
+
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const icon = menuBtn.querySelector('i');
+
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('block');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('block');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            }
+        });
+
+        // Optional: close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('block');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            }
+        });
+    </script>
+
+
+    <section class="relative bg-[#0E4A5A] text-white overflow-hidden py-12 md:py-20">
+        <div class="container mx-auto flex flex-col-reverse md:flex-row items-center justify-between px-6 md:px-12">
+
+            <!-- LEFT SIDE: Cart Info -->
+            <div class="md:w-1/2 text-center md:text-left space-y-5">
+                <h3 class="text-lg md:text-xl font-light tracking-wide">Your Shopping Cart</h3>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight">
+                    Review Your Selected Tools Before Checkout
+                </h1>
+                <p class="text-gray-200 text-sm md:text-base">
+                    You’re one step away from completing your purchase. Verify your items, adjust quantities, and proceed securely.
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 mt-6">
+                    <a href="@Url.Action("ShoppingCart", "Dashboard")" class="bg-white text-[#0E4A5A] font-semibold px-6 py-3 rounded-md hover:bg-gray-100 transition">
+                        <i class="fas fa-credit-card mr-2"></i> Proceed to Checkout
+                    </a>
+                    <a href="@Url.Action("Shop", "Home")" class="text-white underline hover:text-gray-300 transition">
+                        Continue Shopping →
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: Product Image -->
+            <div class="md:w-1/2 flex justify-center mb-6 md:mb-0">
+                <img src="~/FrontEnd/Images/Featuredproduct1.png"
+                     alt="Shopping Cart Banner"
+                     class="w-[75%] md:w-[65%] lg:w-[55%] object-contain drop-shadow-xl" />
+            </div>
+        </div>
+
+        <!-- Decorative gradient overlay (optional for extra polish) -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-black/10 pointer-events-none"></div>
+    </section>
+
+
+    <div class="max-w-7xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Left Section: Cart Items -->
+        <div class="lg:col-span-2 space-y-6">
+            <h1 class="text-2xl font-bold mb-4">Your cart</h1>
+
+            <!-- Cart Item -->
+            @if (Model == null || !Model.Any())
+            {
+                <!-- EMPTY CART -->
+                <div class="bg-white shadow-md rounded-lg p-10 text-center">
+                    <h2 class="text-2xl font-semibold text-gray-700 mb-3">
+                        🛒 Your cart is empty
+                    </h2>
+
+                    <p class="text-gray-500 mb-6">
+                        You haven’t added any items to your cart yet.
+                    </p>
+
+                    <a href="@Url.Action("Shop", "Home")"
+                       class="inline-block bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 transition">
+                        Continue Shopping
+                    </a>
+                </div>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    <div class="bg-white shadow-md rounded-lg p-4 flex flex-col md:flex-row items-center md:items-start gap-4">
+
+                        <img src="@Url.Content("~/FrontEnd/DataImages/" + item.Document)"
+                             alt="Product"
+                             class="w-32 h-32 object-contain rounded-md">
+
+                        <div class="flex-1">
+                            <h2 class="font-semibold text-lg">
+                                @item.DescriptionField1 @item.DescriptionField2
+                            </h2>
+
+                            <p class="text-sm text-gray-500">
+                                Item No.: @item.FactoryArticleNumber
+                            </p>
+
+                            <p class="text-sm text-gray-500 mt-1">
+                                Standard delivery by <span class="font-semibold">Fri, Nov 28</span>
+                            </p>
+
+                            <!-- Actions -->
+                            <div class="flex items-center justify-between mt-4">
+                                <div class="flex items-center space-x-2">
+                                    <button class="border rounded px-2 py-1 hover:bg-gray-200">−</button>
+                                    <span class="font-semibold">@item.Qty</span>
+                                    <button class="border rounded px-2 py-1 hover:bg-gray-200">+</button>
+                                </div>
+
+                                <p class="text-lg font-bold text-red-600">€99.98</p>
+                            </div>
+
+                            <div class="flex items-center space-x-4 mt-3 text-sm text-gray-500">
+                                <a href="@Url.Action("AddWishList", "WishList", new { id = item.FactoryArticleNumber })"
+                                   class="hover:text-blue-600 flex items-center gap-1">
+                                    <i class="far fa-heart"></i> Add to wishlist
+                                </a>
+
+                                <a href="@Url.Action("RemoveFromCart", "Cart", new { cartId = item.Cart_id })"
+                                   class="hover:text-red-600 flex items-center gap-1">
+                                    <i class="fas fa-trash-alt"></i> Remove
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+
+
+            <!-- Payment Icons -->
+            <div class="bg-white shadow-md rounded-lg p-4">
+                <h2 class="font-semibold mb-3">We accept:</h2>
+                <div class="flex flex-wrap gap-3 items-center">
+                    <img src="~/FrontEnd/Images/visalogo.png" class="h-6" alt="Klarna">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" class="h-6" alt="Mastercard">
+                    <img src="~/FrontEnd/Images/American-Express-Logo.png" class="h-6" alt="Visa">
+
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" class="h-6" alt="PayPal">
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Section: Summary -->
+        @if (Model == null || !Model.Any())
+        {
+        }
+
+        else
+        {
+            <div class="bg-white shadow-md rounded-lg p-6 h-fit">
+                <h2 class="text-xl font-bold mb-4">Summary</h2>
+
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between"><span>Subtotal (incl. VAT)</span><span>€99.98</span></div>
+                    <div class="flex justify-between"><span>Shipping (incl. VAT)</span><span>€5.95</span></div>
+                    <hr class="my-2">
+                    <div class="flex justify-between text-lg font-bold"><span>In total</span><span>€105.93</span></div>
+                    <p class="text-xs text-gray-500">VAT included</p>
+                    <p class="text-xs text-gray-500">of which 19% VAT: €16.91</p>
+                    <p class="text-xs text-gray-500">Total Net: €89.02</p>
+                </div>
+
+                <div class="mt-4">
+                    <p class="text-sm text-green-700">
+                        You’re only <strong>€0.02</strong> away from <span class="font-semibold">free shipping!</span>
+                    </p>
+                    <div class="w-full bg-gray-200 h-2 rounded-full mt-2">
+                        <div class="bg-green-600 h-2 rounded-full w-[98%]"></div>
+                    </div>
+                </div>
+
+                <button type="button"
+                        onclick="location.href='@Url.Action("ShoppingCart", "Dashboard")'"
+                        class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition">
+                    To the checkout
+                </button>
+
+
+                <button class="w-full mt-3 bg-yellow-400 hover:bg-yellow-500 text-black py-3 rounded-lg font-semibold flex items-center justify-center gap-2 transition">
+                    <i class="fab fa-paypal"></i> Go directly to PayPal
+                </button>
+
+                <p class="text-xs text-gray-500 text-center mt-2">
+                    via PayPal Express
+                </p>
+            </div>
+        }
+    </div>
+
+
+
+
+
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1F5C72] text-white pt-12 pb-6 text-sm">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+            <!-- CONTACT INFO -->
+            <div>
+                <h2 class="font-bold text-lg mb-4">CONTACT INFO</h2>
+                <div class="space-y-2 text-gray-200">
+                    <div>
+                        <p class="font-semibold">ADDRESS</p>
+                        <p class="text-gray-300">45 Industrial Drive, Toolaville, USA</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">PHONE</p>
+                        <p class="text-gray-300">Toll Free (800) 555-TOOLS</p>
+                        <p class="text-gray-300">Mobile: +1-987-654-3210</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">EMAIL</p>
+                        <p class="text-gray-300">support@toolgear.com</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">WORKING DAYS</p>
+                        <p class="text-gray-300">Mon - FRI / 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHOP CATEGORIES -->
+            <div>
+                <h2 class="font-bold text-lg mb-4">SHOP CATEGORIES</h2>
+                <ul class="space-y-2 text-gray-300">
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Power Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Hand Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Safety Gear</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Tool Storage</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Measuring Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Workshop Equipment</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Outdoor Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Automotive Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Electrical Tools</li>
+                    <li class="hover:text-white transition"><i class="fa fa-angle-right mr-2"></i>Construction Gear</li>
+                </ul>
+            </div>
+
+            <!-- POPULAR TAGS -->
+            <div>
+                <h2 class="font-bold text-lg mb-4">POPULAR TAGS</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Drills</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Wrenches</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Safety Gloves</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Tool Kits</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Screwdrivers</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Saws</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Power Drivers</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Ladders</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Protective Gear</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Measuring Tape</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Socket Sets</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Work Lights</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Tool Belts</span>
+                    <span class="border border-gray-400 px-3 py-1 text-gray-200 text-sm hover:bg-gray-200 hover:text-[#1F5C72] transition">Cutting Tools</span>
+                </div>
+            </div>
+
+            <!-- STAY INFORMED -->
+            <div>
+                <h2 class="font-bold text-lg mb-4">STAY INFORMED</h2>
+                <form class="space-y-3">
+                    <input type="email" placeholder="Enter Your Email"
+                           class="w-full px-4 py-2 rounded-full bg-transparent border border-gray-300 text-gray-100 placeholder-gray-300 focus:outline-none focus:border-white" />
+                    <button type="submit"
+                            class="w-full bg-white text-[#1F5C72] font-semibold py-2 hover:bg-gray-200 transition rounded-sm">
+                        SUBSCRIBE
+                    </button>
+                </form>
+                <p class="text-gray-300 mt-3 text-sm">
+                    Subscribe to get the latest tool releases, maintenance tips, and exclusive offers.
+                </p>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-gray-500 my-6 mx-4"></div>
+
+        <!-- Bottom Bar -->
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between space-y-3 md:space-y-0 text-gray-300 text-sm">
+            <p>Copyright © 2025 All rights reserved.</p>
+            <div class="flex items-center space-x-2">
+                <img src="~/FrontEnd/Images/visa.jpg" alt="Visa" class="h-6" />
+                <img src="~/FrontEnd/Images/paypal.jpg" alt="PayPal" class="h-6" />
+                <img src="~/FrontEnd/Images/mastercard.jpg" alt="MasterCard" class="h-6" />
+                <img src="~/FrontEnd/Images/american-express.jpg" alt="AmEx" class="h-6" />
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+    <script>
+        setTimeout(() => {
+            const alertBox = document.getElementById('alert-box');
+            if (alertBox) {
+                alertBox.style.opacity = '0';
+                setTimeout(() => alertBox.remove(), 500);
+            }
+        }, 3000); // ⏱ 3 seconds
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,1068 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <script>
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('-translate-x-full');
+    document.getElementById('overlay').classList.toggle('hidden');
+  }
+    </script>
+
+    <div class="flex">
+
+        <!-- Sidebar -->
+        <aside id="sidebar"
+               class="fixed top-0 left-0 w-64 h-screen bg-[#0F111A] text-gray-300 p-6 space-y-6 transform
+           -translate-x-full md:translate-x-0 transition-transform duration-300 z-50">
+
+            <div class="flex items-center justify-between mb-6 md:hidden">
+                <img src="~/FrontEnd/Images/storelogo.png" class="w-18 h-22 object-contain" alt="Logo">
+                <button onclick="toggleSidebar()" class="text-white text-3xl">✕</button>
+            </div>
+
+            <div class="hidden md:flex items-center gap-3 mb-6">
+                <img src="~/FrontEnd/Images/storelogo.png" class="w-18 h-22 object-contain" alt="Logo">
+            </div>
+
+
+            <!-- NAV ITEMS -->
+            <div>
+
+                <ul class="space-y-4">
+                    <!-- DASHBOARD DROPDOWN -->
+                    <li class="text-gray-300">
+                        <button onclick="toggleMenu('dashMenu')"
+                                class="w-full flex justify-between items-center hover:text-white">
+                            <div class="flex gap-3">
+                                <span>📄</span> Dashboard
+                            </div>
+                            <span>›</span>
+                        </button>
+
+                        <!-- SUB MENU -->
+                        <ul id="dashMenu" class="ml-8 mt-2 space-y-2 hidden">
+                            <li onclick="loadContent('pendingOrders')" class="hover:text-white cursor-pointer">• Pending Orders</li>
+                            <li onclick="loadContent('tracking')" class="hover:text-white cursor-pointer">• Delivery Tracking</li>
+                            <li onclick="loadContent('lastBought')" class="hover:text-white cursor-pointer">• Last Bought Item</li>
+                            <li onclick="loadContent('revenue')" class="hover:text-white cursor-pointer">• Revenue per Category</li>
+                            <li onclick="loadContent('invoices')" class="hover:text-white cursor-pointer">• Pending Invoices</li>
+                        </ul>
+
+                    </li>
+
+
+                    <li class="hover:text-white flex justify-between">
+                        <div class="flex gap-3">
+                            <span>🏠</span> <a href="@Url.Action("Index", "Home")"> Home </a>
+                        </div>
+                        ›
+                    </li>
+
+
+                    <li class="hover:text-white flex justify-between">
+                        <a href="@Url.Action("ProductSearch", "Dashboard")" class="w-full text-left flex items-center justify-between">
+                            <div class="flex gap-3 items-center">
+                                <span>🔎</span>
+                                <span>Product Search</span>
+                            </div>
+                            <span>›</span>
+                        </a>
+                    </li>
+
+
+
+                    <li class="hover:text-white flex justify-between relative">
+                        <a href="@Url.Action("SpecialOffers", "Dashboard")"
+                                class="w-full text-left flex items-center justify-between">
+
+                            <div class="flex gap-3 items-center">
+                                <span>💸</span>
+                                <span>Special Offers</span>
+                            </div>
+
+                            <span class="bg-red-600 text-white text-xs rounded px-2">New</span>
+                        </a>
+                    </li>
+
+
+
+                    <li class="hover:text-white flex justify-between relative">
+                        <a href="@Url.Action("ShoppingCart", "Dashboard")"
+                                class="w-full text-left flex items-center justify-between">
+
+                            <div class="flex gap-3 items-center">
+                                <span>🛒</span>
+                                <span>Shopping Cart</span>
+                            </div>
+
+                            <span>›</span>
+                        </a>
+                    </li>
+
+                    <li class="hover:text-white flex justify-between relative">
+                        <a href="@Url.Action("WishList", "Dashboard")"
+                                class="w-full text-left flex items-center justify-between">
+
+                            <div class="flex gap-3 items-center">
+                                <span>💖</span>
+                                <span>Wishlist</span>
+                            </div>
+
+                            <span>›</span>
+                        </a>
+                    </li>
+
+                    <li class="hover:text-white flex justify-between relative">
+                        <a href="@Url.Action("CustomOrders","Dashboard")"
+                                class="w-full text-left flex items-center justify-between">
+
+                            <div class="flex gap-3 items-center">
+                                <span>📦</span>
+                                <span>Customer Orders</span>
+                            </div>
+
+                            <span>›</span>
+                        </a>
+                    </li>
+
+                    <li class="hover:text-white flex justify-between relative">
+                        <a href="@Url.Action("LogOut","Accounts")"
+                           class="w-full text-left flex items-center justify-between px-2 py-2">
+
+                            <div class="flex gap-3 items-center">
+                                <span>🚪</span>
+                                <span>Logout</span>
+                            </div>
+
+                            <span>›</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+
+
+        </aside>
+
+        <!-- Mobile Overlay -->
+        <div id="overlay" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-black bg-opacity-40 z-40"></div>
+
+        <!-- MAIN AREA -->
+        <div class="flex-1 md:ml-64">
+
+            <!-- HEADER -->
+            <header class="bg-white shadow-sm w-full flex items-center justify-between px-4 py-3">
+
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="text-gray-600 text-2xl md:hidden">&#9776;</button>
+
+                    <div class="relative hidden sm:block">
+                        <input type="text" placeholder="Search..."
+                               class="border border-gray-200 bg-gray-100 rounded-md w-64 py-2 pl-3 pr-8 focus:ring-blue-200" />
+                        <span class="absolute right-2 top-2.5 text-gray-500 text-lg">🔍</span>
+                    </div>
+                </div>
+
+
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <div class="flex items-center gap-2 cursor-pointer">
+
+                        <!-- Delivery Truck SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                             stroke="currentColor"
+                             class="w-6 h-6 text-gray-600">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M3.75 9V6a2.25 2.25 0 012.25-2.25h7.5A2.25 2.25 0 0115.75 6v3m0 0h2.62c.47 0 .92.2 1.24.55l2.63 2.95c.23.26.36.6.36.95v3a2.25 2.25 0 01-2.25 2.25h-.75m-4-9H3.75m12 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm-9 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                        </svg>
+
+                        <!-- Shopping Cart SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                             stroke="currentColor"
+                             class="w-6 h-6 text-gray-600">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M2.25 3h1.5l1.5 12.75A2.25 2.25 0 007.5 18h9a2.25 2.25 0 002.25-2.25L19.5 6H4.5m3 15a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm12 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                        </svg>
+
+                        <!-- User Avatar -->
+                        <img src="https://i.pravatar.cc/40" class="w-9 h-9 rounded-full">
+
+                        @{
+                            var sess = Session["FirstName"];
+                        }
+
+
+                        <span class="hidden sm:block font-medium">@sess</span>
+
+                    </div>
+                </div>
+
+
+
+            </header>
+
+            <!-- CONTENT -->
+            <main class="p-6 flex flex-col lg:flex-row gap-6">
+
+                <!-- LEFT SIDE MAIN CONTENT (FULL WIDTH) -->
+                <div id="contentArea" class="bg-white p-6 rounded-xl shadow flex-1 min-h-[400px]">
+
+                    <h1 class="text-2xl font-semibold mb-4">Welcome Back 👋</h1>
+
+                    <!-- OFFER BANNER WITH TIMER -->
+                    <div class="bg-blue-700 text-white p-6 rounded-xl shadow">
+
+                        <div class="flex flex-col lg:flex-row items-center gap-6">
+
+                            <!-- Left Image -->
+                            <img src="~/FrontEnd/Images/promotion1.jpg"
+                                 class="w-32 sm:w-40 rounded-lg shadow-lg border border-white" />
+
+                            <!-- Offer Content -->
+                            <div class="flex-1">
+                                <h2 class="text-2xl font-bold leading-tight">
+                                    🔥 Tool Discount Alert – Grab It While It’s Cold!
+                                </h2>
+
+                                <p class="mt-2 text-blue-100 text-sm sm:text-base">
+                                    Durable. Reliable. Built for professionals.
+                                    ⭐ Offer valid until: <strong>23 Nov</strong>
+                                </p>
+
+                                <!-- Countdown Timer -->
+                                <div id="countdown" class="flex gap-4 sm:gap-6 text-center mt-6 text-lg sm:text-xl font-semibold justify-center lg:justify-start">
+
+                                    <div>
+                                        <span id="d">00</span><br>
+                                        <span class="text-sm font-normal">Days</span>
+                                    </div>
+
+                                    <div>
+                                        <span id="h">00</span><br>
+                                        <span class="text-sm font-normal">Hours</span>
+                                    </div>
+
+                                    <div>
+                                        <span id="m">00</span><br>
+                                        <span class="text-sm font-normal">Minutes</span>
+                                    </div>
+
+                                    <div>
+                                        <span id="s">00</span><br>
+                                        <span class="text-sm font-normal">Seconds</span>
+                                    </div>
+                                </div>
+
+                                <!-- CTA Button -->
+                                <a href="@Url.Action("Shop", "Home")">
+                                    <button class="mt-6 bg-green-400 hover:bg-green-500 text-blue-900 px-6 py-2 rounded-lg font-semibold">
+                                        Shop Now ❄
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+
+                        <div class="bg-white shadow p-6 rounded-xl text-center">
+                            <h3 class="text-gray-600 text-sm sm:text-base">Today's Orders</h3>
+                            <p class="text-3xl font-bold">128</p>
+                        </div>
+
+                        <div class="bg-white shadow p-6 rounded-xl text-center">
+                            <h3 class="text-gray-600 text-sm sm:text-base">Total Revenue</h3>
+                            <p class="text-3xl font-bold text-green-600">$12,430</p>
+                        </div>
+
+                        <div class="bg-white shadow p-6 rounded-xl text-center">
+                            <h3 class="text-gray-600 text-sm sm:text-base">Pending Shipments</h3>
+                            <p class="text-3xl font-bold text-yellow-600">32</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE PROMOTIONAL IMAGES (UNCHANGED - same look) -->
+                <div class="w-full lg:w-72 flex flex-col gap-6">
+
+                    <div class="bg-white rounded-xl shadow p-4">
+                        <img src="~/FrontEnd/Images/promotion1.jpg"
+                             class="rounded-lg w-full">
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow p-4">
+                        <img src="~/FrontEnd/Images/promotion2.jpg"
+                             class="rounded-lg w-full">
+                    </div>
+
+                </div>
+
+            </main>
+
+
+        </div>
+    </div>
+
+    <script>
+  function toggleMenu(id) {
+    document.getElementById(id).classList.toggle('hidden');
+  }
+    </script>
+    <script>
+
+// ---------------- FILTER FUNCTION FOR PRODUCT SEARCH ----------------
+function filterProducts() {
+  let input = document.getElementById("productSearchInput").value.toLowerCase();
+  let items = document.querySelectorAll(".product-item");
+
+  items.forEach(item => {
+    let name = item.getAttribute("data-name");
+    item.style.display = name.includes(input) ? "block" : "none";
+  });
+}
+
+
+// ---------------------- MAIN LOAD CONTENT FUNCTION ----------------------
+function loadContent(layout) {
+  const box = document.getElementById("contentArea");
+
+  // --- Pending Orders ---
+  if (layout === "pendingOrders") {
+    box.innerHTML = `
+      <h1 class="text-2xl font-semibold mb-4">Pending Orders</h1>
+
+      <div class="bg-white shadow rounded-lg overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="p-3">Order ID</th>
+              <th class="p-3">Customer</th>
+              <th class="p-3">Amount</th>
+              <th class="p-3">Status</th>
+              <th class="p-3">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t">
+              <td class="p-3">#1024</td>
+              <td class="p-3">Muhammad Ali</td>
+              <td class="p-3">$230</td>
+              <td class="p-3"><span class="bg-yellow-200 text-yellow-700 px-2 py-1 rounded text-sm">Pending</span></td>
+              <td class="p-3"><button class="px-3 py-1 bg-blue-600 text-white rounded text-sm">View</button></td>
+            </tr>
+            <tr class="border-t">
+              <td class="p-3">#1025</td>
+              <td class="p-3">Ahsan Tariq</td>
+              <td class="p-3">$120</td>
+              <td class="p-3"><span class="bg-yellow-200 text-yellow-700 px-2 py-1 rounded text-sm">Pending</span></td>
+              <td class="p-3"><button class="px-3 py-1 bg-blue-600 text-white rounded text-sm">View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  // --- Delivery Tracking ---
+  else if (layout === "tracking") {
+    box.innerHTML = `
+      <h1 class="text-2xl font-semibold mb-4">Delivery Tracking</h1>
+
+      <div class="bg-white p-6 shadow rounded-lg">
+
+        <div class="mb-4">
+          <label class="font-medium">Enter Tracking Number:</label>
+          <input type="text" class="border p-2 w-full mt-2 rounded" placeholder="e.g. TRK-923874">
+        </div>
+
+        <button class="bg-blue-600 text-white px-4 py-2 rounded">Track Now</button>
+
+        <div class="mt-6">
+          <h2 class="font-semibold mb-2">Shipment Status</h2>
+
+          <ul class="space-y-3">
+            <li class="p-3 bg-gray-100 rounded">✔ Order Packed</li>
+            <li class="p-3 bg-gray-100 rounded">✔ Shipped from Warehouse</li>
+            <li class="p-3 bg-gray-100 rounded">✔ In Transit</li>
+            <li class="p-3 bg-blue-100 rounded border-l-4 border-blue-600">🚚 Out for Delivery</li>
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+
+  // --- Last Bought Item ---
+  else if (layout === "lastBought") {
+    box.innerHTML = `
+      <h1 class="text-2xl font-semibold mb-4">Last Bought Item</h1>
+
+      <div class="bg-white p-6 shadow rounded-lg flex items-center gap-6">
+        <img src="https://via.placeholder.com/120" class="rounded-lg shadow">
+        <div>
+          <h2 class="text-xl font-semibold">Wireless Earbuds</h2>
+          <p class="text-gray-600 mt-1">Purchased on Jan 12, 2025</p>
+          <p class="mt-3 font-semibold text-blue-600">$49.99</p>
+
+          <button class="mt-4 px-4 py-2 bg-blue-600 text-white rounded">
+            Buy Again
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  // --- Revenue Category Layout ---
+  else if (layout === "revenue") {
+    box.innerHTML = `
+      <h1 class="text-2xl font-semibold mb-4">Revenue Per Category</h1>
+
+      <div class="bg-white p-6 shadow rounded-lg">
+        <h2 class="font-semibold mb-3">Overview</h2>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+          <div class="p-4 bg-blue-100 rounded shadow">
+            <h3 class="font-semibold text-blue-700">Electronics</h3>
+            <p class="text-2xl font-bold mt-1">$12,430</p>
+          </div>
+
+          <div class="p-4 bg-green-100 rounded shadow">
+            <h3 class="font-semibold text-green-700">Home Appliances</h3>
+            <p class="text-2xl font-bold mt-1">$8,920</p>
+          </div>
+
+          <div class="p-4 bg-purple-100 rounded shadow">
+            <h3 class="font-semibold text-purple-700">Fashion</h3>
+            <p class="text-2xl font-bold mt-1">$5,340</p>
+          </div>
+
+          <div class="p-4 bg-yellow-100 rounded shadow">
+            <h3 class="font-semibold text-yellow-700">Accessories</h3>
+            <p class="text-2xl font-bold mt-1">$3,210</p>
+          </div>
+
+        </div>
+      </div>
+    `;
+  }
+
+  // --- Pending Invoices ---
+  else if (layout === "invoices") {
+    box.innerHTML = `
+      <h1 class="text-2xl font-semibold mb-4">Pending Invoices</h1>
+
+      <div class="bg-white shadow rounded-lg overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="p-3">Invoice No.</th>
+              <th class="p-3">Client</th>
+              <th class="p-3">Due Date</th>
+              <th class="p-3">Amount</th>
+              <th class="p-3">Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr class="border-t">
+              <td class="p-3">INV-8843</td>
+              <td class="p-3">Arslan Khan</td>
+              <td class="p-3">Jan 25, 2025</td>
+              <td class="p-3">$560</td>
+              <td class="p-3 text-red-600 font-semibold">Unpaid</td>
+            </tr>
+
+            <tr class="border-t">
+              <td class="p-3">INV-8847</td>
+              <td class="p-3">Hassan Ali</td>
+              <td class="p-3">Jan 28, 2025</td>
+              <td class="p-3">$240</td>
+              <td class="p-3 text-red-600 font-semibold">Unpaid</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  // ------------------- PRODUCT SEARCH PAGE -------------------
+  else if (layout === "productSearch") {
+    box.innerHTML = `
+      <h1 class="text-2xl font-semibold mb-6">Search Products 🔍</h1>
+
+      <div class="bg-white shadow p-4 rounded-xl mb-6">
+        <input
+          id="productSearchInput"
+          type="text"
+          placeholder="Search for tools, equipment, accessories..."
+          class="w-full p-3 rounded-lg border border-gray-300
+                 focus:ring-2 focus:ring-blue-400 outline-none"
+          onkeyup="filterProducts()"
+        >
+      </div>
+
+      <div id="productResults"
+           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="product-item bg-white p-4 shadow rounded-xl" data-name="cordless drill machine">
+          <img src="Hand_Tools_Clearance.png" class="rounded-lg w-full mb-3">
+          <h2 class="font-semibold text-lg">Cordless Drill Machine</h2>
+          <p class="text-gray-600 text-sm mt-1">High performance power drill for professionals.</p>
+          <p class="text-blue-600 font-bold mt-2">$49.99</p>
+        </div>
+
+        <div class="product-item bg-white p-4 shadow rounded-xl" data-name="hammer heavy duty">
+          <img src="cat6.jpeg" class="rounded-lg w-full mb-3">
+          <h2 class="font-semibold text-lg">Heavy Duty Hammer</h2>
+          <p class="text-gray-600 text-sm mt-1">Shock-proof steel hammer with solid grip.</p>
+          <p class="text-blue-600 font-bold mt-2">$19.50</p>
+        </div>
+
+        <div class="product-item bg-white p-4 shadow rounded-xl" data-name="electric screwdriver">
+          <img src="cat7.jpeg" class="rounded-lg w-full mb-3">
+          <h2 class="font-semibold text-lg">Electric Screwdriver Set</h2>
+          <p class="text-gray-600 text-sm mt-1">Pack of 32 magnetic bits included.</p>
+          <p class="text-blue-600 font-bold mt-2">$35.00</p>
+        </div>
+
+      </div>
+    `;
+  }
+
+ else if (layout === "specialOffers") {
+    box.innerHTML = `
+
+    <div class="bg-gradient-to-r from-purple-600 to-pink-500 text-white p-6 rounded-2xl shadow-xl mb-6">
+      <h1 class="text-3xl font-extrabold tracking-wide flex items-center gap-3">
+        🔥 Special Offers
+      </h1>
+      <p class="text-white/90 mt-1 text-sm">Grab the hottest deals before they expire!</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+      <!-- CARD 1 -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:scale-105 transition transform duration-300">
+        <div class="relative">
+          <img src="cat6.jpeg" class="w-full h-52 object-cover">
+          <span class="absolute top-3 left-3 bg-red-600 text-white text-xs px-3 py-1 rounded-full shadow">
+            50% OFF
+          </span>
+        </div>
+
+        <div class="p-5">
+          <h2 class="font-semibold text-lg">Premium Drill Machine</h2>
+          <p class="text-gray-600 text-sm mt-1">High torque, long battery life and ergonomic design.</p>
+
+          <div class="mt-4 flex justify-between items-center">
+            <p class="text-red-600 font-extrabold text-xl">$24.99</p>
+           <button class="w-full mt-3 py-2.5
+    bg-gradient-to-r from-purple-600 to-pink-500
+    text-white font-semibold text-sm
+    rounded-xl shadow-lg shadow-purple-300/40
+    hover:brightness-110 hover:shadow-xl
+    transition-all duration-300
+    backdrop-blur-md">
+  Add to Cart
+</button>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:scale-105 transition transform duration-300">
+        <div class="relative">
+          <img src="cat7.jpeg" class="w-full h-52 object-cover">
+          <span class="absolute top-3 left-3 bg-green-600 text-white text-xs px-3 py-1 rounded-full shadow">
+            BUY 1 GET 1
+          </span>
+        </div>
+
+        <div class="p-5">
+          <h2 class="font-semibold text-lg">Heavy Duty Steel Hammer</h2>
+          <p class="text-gray-600 text-sm mt-1">Shock-proof, anti-slip grip & lifetime durability.</p>
+
+          <div class="mt-4 flex justify-between items-center">
+            <p class="text-green-700 font-extrabold text-xl">$19.99</p>
+           <button class="w-full mt-3 py-2.5
+    bg-gradient-to-r from-purple-600 to-pink-500
+    text-white font-semibold text-sm
+    rounded-xl shadow-lg shadow-purple-300/40
+    hover:brightness-110 hover:shadow-xl
+    transition-all duration-300
+    backdrop-blur-md">
+  Add to Cart
+</button>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:scale-105 transition transform duration-300">
+        <div class="relative">
+          <img src="Hand_Tools_Clearance.png" class="w-full h-52 object-cover">
+          <span class="absolute top-3 left-3 bg-blue-600 text-white text-xs px-3 py-1 rounded-full shadow">
+            LIMITED DEAL
+          </span>
+        </div>
+
+        <div class="p-5">
+          <h2 class="font-semibold text-lg">Electric Screwdriver Set</h2>
+          <p class="text-gray-600 text-sm mt-1">Includes 32 magnetic bits and auto-lock power mode.</p>
+
+          <div class="mt-4 flex justify-between items-center">
+            <p class="text-blue-700 font-extrabold text-xl">$26.00</p>
+            <button class="w-full mt-3 py-2.5
+    bg-gradient-to-r from-purple-600 to-pink-500
+    text-white font-semibold text-sm
+    rounded-xl shadow-lg shadow-purple-300/40
+    hover:brightness-110 hover:shadow-xl
+    transition-all duration-300
+    backdrop-blur-md">
+  Add to Cart
+</button>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+    `;
+}
+
+else if (layout === 'shoppingCart') {
+    box.innerHTML = `
+
+    <div class="p-6">
+
+      <!-- Header -->
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+          🛒 Shopping Cart
+        </h1>
+        <p class="text-gray-500 mt-1">Review your items before checkout</p>
+      </div>
+
+      <!-- Cart Container -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Left: Cart Items -->
+        <div class="lg:col-span-2 space-y-5">
+
+          <!-- Cart Item -->
+          <div class="bg-white p-4 rounded-xl shadow-md border hover:shadow-lg transition
+                      flex flex-col sm:flex-row sm:items-center gap-4">
+
+            <img src="cat6.jpeg" class="w-24 h-24 rounded-lg object-cover mx-auto sm:mx-0" />
+
+            <div class="flex-1 text-center sm:text-left">
+              <h2 class="font-semibold text-lg">Premium Drill Machine</h2>
+              <p class="text-gray-500 text-sm">High torque, long battery life</p>
+
+              <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-center sm:justify-start gap-4">
+                <span class="font-bold text-red-600 text-lg">$24.99</span>
+
+                <div class="flex items-center justify-center gap-2">
+                  <button class="px-3 py-1 bg-gray-200 rounded-lg">-</button>
+                  <span class="font-semibold">1</span>
+                  <button class="px-3 py-1 bg-gray-200 rounded-lg">+</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="text-red-600 hover:text-red-800 text-xl self-center sm:self-auto">
+              ✖
+            </button>
+          </div>
+
+          <!-- Cart Item -->
+          <div class="bg-white p-4 rounded-xl shadow-md border hover:shadow-lg transition
+                      flex flex-col sm:flex-row sm:items-center gap-4">
+
+            <img src="cat7.jpeg" class="w-24 h-24 rounded-lg object-cover mx-auto sm:mx-0" />
+
+            <div class="flex-1 text-center sm:text-left">
+              <h2 class="font-semibold text-lg">Heavy Duty Steel Hammer</h2>
+              <p class="text-gray-500 text-sm">Anti-slip, shock-proof handle</p>
+
+              <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-center sm:justify-start gap-4">
+                <span class="font-bold text-green-600 text-lg">$19.99</span>
+
+                <div class="flex items-center justify-center gap-2">
+                  <button class="px-3 py-1 bg-gray-200 rounded-lg">-</button>
+                  <span class="font-semibold">2</span>
+                  <button class="px-3 py-1 bg-gray-200 rounded-lg">+</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="text-red-600 hover:text-red-800 text-xl self-center sm:self-auto">
+              ✖
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Right: Summary -->
+        <div class="bg-white p-6 rounded-xl shadow-lg border h-fit">
+
+          <h3 class="text-xl font-semibold mb-4">Order Summary</h3>
+
+          <div class="space-y-2 text-gray-700">
+            <div class="flex justify-between">
+              <span>Subtotal</span>
+              <span>$64.97</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Shipping</span>
+              <span>$4.99</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Tax</span>
+              <span>$2.50</span>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <div class="flex justify-between text-lg font-bold text-gray-800">
+            <span>Total</span>
+            <span>$72.46</span>
+          </div>
+
+          <button onclick="loadContent('checkoutPage')"
+                  class="w-full mt-5 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-medium shadow-md transition">
+            Proceed to Checkout →
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+    `;
+}
+
+
+
+else if (layout === 'checkoutPage') {
+    box.innerHTML = `
+
+    <div class="p-6">
+
+      <!-- Header -->
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+          🧾 Checkout
+        </h1>
+        <p class="text-gray-500 mt-1">Complete your order details</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Billing Form -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg border">
+
+          <h2 class="text-xl font-semibold mb-4">Billing Information</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <div>
+              <label class="text-sm font-medium">Full Name</label>
+              <input type="text" class="w-full mt-1 p-3 border rounded-lg" placeholder="John Doe" />
+            </div>
+
+            <div>
+              <label class="text-sm font-medium">Email Address</label>
+              <input type="email" class="w-full mt-1 p-3 border rounded-lg" placeholder="example@mail.com" />
+            </div>
+
+            <div>
+              <label class="text-sm font-medium">Phone Number</label>
+              <input type="text" class="w-full mt-1 p-3 border rounded-lg" placeholder="+123 456 789" />
+            </div>
+
+            <div>
+              <label class="text-sm font-medium">City</label>
+              <input type="text" class="w-full mt-1 p-3 border rounded-lg" placeholder="New York" />
+            </div>
+
+          </div>
+
+          <div class="mt-4">
+            <label class="text-sm font-medium">Address</label>
+            <input type="text" class="w-full mt-1 p-3 border rounded-lg" placeholder="Street, House No, Zip Code" />
+          </div>
+
+          <!-- Payment Section -->
+          <h2 class="text-xl font-semibold mt-8 mb-4">Payment Method</h2>
+
+          <div class="space-y-3">
+
+            <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+              <input type="radio" name="payment" />
+              <span class="font-medium">💳 Credit / Debit Card</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+              <input type="radio" name="payment" />
+              <span class="font-medium">📦 Cash on Delivery</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+              <input type="radio" name="payment" />
+              <span class="font-medium">🏦 Bank Transfer</span>
+            </label>
+
+          </div>
+
+        </div>
+
+        <!-- Order Summary -->
+        <div class="bg-white p-6 rounded-xl shadow-lg border h-fit">
+
+          <h3 class="text-xl font-semibold mb-4">Order Summary</h3>
+
+          <div class="space-y-2 text-gray-700">
+            <div class="flex justify-between">
+              <span>Items Total</span>
+              <span>$64.97</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span>Shipping Fee</span>
+              <span>$4.99</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span>Taxes</span>
+              <span>$2.50</span>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <div class="flex justify-between text-lg font-bold text-gray-800">
+            <span>Grand Total</span>
+            <span>$72.46</span>
+          </div>
+
+          <button class="w-full mt-5 bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-medium shadow-md transition">
+            Confirm Order ✔
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    `;
+}
+
+else if (layout === 'wishlist') {
+    box.innerHTML = `
+
+    <div class="p-6">
+
+      <!-- Header -->
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+          💖 Wishlist
+        </h1>
+        <p class="text-gray-500 mt-1">Items you saved for later</p>
+      </div>
+
+      <!-- Wishlist Container -->
+      <div class="space-y-5">
+
+        <!-- Wishlist Item 1 -->
+        <div class="bg-white p-4 rounded-xl shadow-md border
+                    hover:shadow-lg transition
+                    flex flex-col sm:flex-row sm:items-center gap-4">
+
+          <img src="cat6.jpeg" class="w-24 h-24 rounded-lg object-cover mx-auto sm:mx-0" />
+
+          <div class="flex-1 text-center sm:text-left">
+            <h2 class="font-semibold text-lg">Premium Screwdriver Set</h2>
+            <p class="text-gray-500 text-sm">Durable magnetic tips</p>
+            <span class="font-bold text-blue-600 text-lg mt-3 block">$14.99</span>
+          </div>
+
+          <div class="flex sm:flex-col flex-row sm:items-end justify-center gap-3">
+            <button class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow w-full sm:w-auto">
+              Add to Cart
+            </button>
+            <button class="text-red-600 hover:text-red-800 text-xl">✖</button>
+          </div>
+        </div>
+
+        <!-- Wishlist Item 2 -->
+        <div class="bg-white p-4 rounded-xl shadow-md border
+                    hover:shadow-lg transition
+                    flex flex-col sm:flex-row sm:items-center gap-4">
+
+          <img src="cat7.jpeg" class="w-24 h-24 rounded-lg object-cover mx-auto sm:mx-0" />
+
+          <div class="flex-1 text-center sm:text-left">
+            <h2 class="font-semibold text-lg">Electric Cutter Machine</h2>
+            <p class="text-gray-500 text-sm">High precision steel blade</p>
+            <span class="font-bold text-green-600 text-lg mt-3 block">$29.99</span>
+          </div>
+
+          <div class="flex sm:flex-col flex-row sm:items-end justify-center gap-3">
+            <button class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow w-full sm:w-auto">
+              Add to Cart
+            </button>
+            <button class="text-red-600 hover:text-red-800 text-xl">✖</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    `;
+}
+
+else if (layout === 'customerOrders') {
+    box.innerHTML = `
+
+    <div class="p-6">
+
+      <!-- Header -->
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-800 flex items-center gap-3">
+          📦 Customer Order Management
+        </h1>
+        <p class="text-gray-500 mt-1">View, manage and track customer orders</p>
+      </div>
+
+      <!-- Orders Table Container -->
+      <div class="bg-white p-5 rounded-xl shadow-lg border overflow-x-auto">
+
+        <table class="w-full min-w-[700px]">
+          <thead>
+            <tr class="bg-gray-100 text-gray-700 text-left text-sm">
+              <th class="p-3">Order ID</th>
+              <th class="p-3">Customer</th>
+              <th class="p-3">Items</th>
+              <th class="p-3">Total</th>
+              <th class="p-3">Status</th>
+              <th class="p-3 text-center">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <!-- Row 1 -->
+            <tr class="border-b hover:bg-gray-50 transition">
+              <td class="p-3 font-semibold">#1024</td>
+              <td class="p-3">Ali Raza</td>
+              <td class="p-3">3 Products</td>
+              <td class="p-3 font-bold text-blue-600">$89.99</td>
+
+              <td class="p-3">
+                <span class="px-3 py-1 text-sm rounded-lg bg-yellow-100 text-yellow-700">
+                  Pending
+                </span>
+              </td>
+
+              <td class="p-3 text-center">
+                <button class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
+                  View
+                </button>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr class="border-b hover:bg-gray-50 transition">
+              <td class="p-3 font-semibold">#1025</td>
+              <td class="p-3">Usman Khan</td>
+              <td class="p-3">1 Product</td>
+              <td class="p-3 font-bold text-blue-600">$24.99</td>
+
+              <td class="p-3">
+                <span class="px-3 py-1 text-sm rounded-lg bg-green-100 text-green-700">
+                  Completed
+                </span>
+              </td>
+
+              <td class="p-3 text-center">
+                <button class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
+                  View
+                </button>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr class="hover:bg-gray-50 transition">
+              <td class="p-3 font-semibold">#1026</td>
+              <td class="p-3">Hassan Ali</td>
+              <td class="p-3">2 Products</td>
+              <td class="p-3 font-bold text-blue-600">$59.50</td>
+
+              <td class="p-3">
+                <span class="px-3 py-1 text-sm rounded-lg bg-red-100 text-red-700">
+                  Cancelled
+                </span>
+              </td>
+
+              <td class="p-3 text-center">
+                <button class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
+                  View
+                </button>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+
+    </div>
+
+    `;
+}
+
+
+}
+
+    </script>
+
+
+
+    <script>
+let targetDate = new Date("2025-11-23 23:59:59").getTime();
+
+setInterval(() => {
+  let now = new Date().getTime();
+  let diff = targetDate - now;
+
+  let d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  let h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  let m = Math.floor((diff / (1000 * 60)) % 60);
+  let s = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("d").innerHTML = d;
+  document.getElementById("h").innerHTML = h;
+  document.getElementById("m").innerHTML = m;
+  document.getElementById("s").innerHTML = s;
+}, 1000);
+    </script>
+
+
+</body>
+</html>
